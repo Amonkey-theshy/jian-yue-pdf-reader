@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>简阅 · PDF 阅读器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">简</span><div><strong>简阅</strong><small>PDF Reader</small></div></div>
+    <div class="toolbar">
+      <button id="openBtn" class="primary">打开 PDF</button>
+      <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden />
+      <span class="divider"></span>
+      <button id="prevBtn" title="上一页">‹</button>
+      <label class="page-box"><input id="pageInput" value="—" inputmode="numeric" /><span id="pageCount">/ —</span></label>
+      <button id="nextBtn" title="下一页">›</button>
+      <span class="divider"></span>
+      <button id="zoomOutBtn" title="缩小">−</button>
+      <span id="zoomLabel" class="zoom-label">100%</span>
+      <button id="zoomInBtn" title="放大">＋</button>
+      <button id="fitBtn" title="适合宽度">适合宽度</button>
+    </div>
+    <button id="themeBtn" class="icon-btn" title="切换深色模式">◐</button>
+  </header>
+
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-tabs"><button class="tab active" data-tab="bookmarks">书签</button><button class="tab" data-tab="info">文档信息</button></div>
+      <section id="bookmarksPanel" class="panel">
+        <div class="panel-heading"><span>我的书签</span><button id="addBookmarkBtn" class="small-btn" title="添加当前页书签">＋</button></div>
+        <div id="bookmarkList" class="bookmark-list"><div class="empty-state"><span>☆</span><p>还没有书签</p><small>阅读时点击右上角的书签按钮</small></div></div>
+      </section>
+      <section id="infoPanel" class="panel hidden"><div class="info-card"><div class="info-icon">PDF</div><h3 id="infoName">未打开文档</h3><dl><dt>页数</dt><dd id="infoPages">—</dd><dt>文件大小</dt><dd id="infoSize">—</dd><dt>上次阅读</dt><dd id="infoLastRead">—</dd><dt>字体兼容</dt><dd id="fontStatus">—</dd></dl></div></section>
+      <div class="sidebar-footer"><span class="status-dot"></span><span id="saveStatus">状态已保存</span></div>
+    </aside>
+
+    <section class="reader-area">
+      <div id="dropZone" class="drop-zone"><div class="welcome-card"><div class="welcome-logo">PDF</div><h1>开始阅读</h1><p>拖入 PDF 文件，或点击上方按钮打开</p><button id="welcomeOpenBtn" class="primary">选择 PDF 文件</button><div class="hint">你的阅读位置和书签会自动保存在本机</div></div></div>
+      <div id="viewer" class="viewer hidden"><div id="pagesContainer" class="pages-container"></div></div>
+      <button id="bookmarkFloatingBtn" class="bookmark-floating hidden" title="为当前页添加书签">☆</button>
+      <div id="loading" class="loading hidden"><div class="spinner"></div><span>正在加载 PDF…</span></div>
+      <div id="errorBox" class="error-box hidden"></div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <dialog id="bookmarkDialog"><form id="bookmarkForm"><h3>添加书签</h3><label for="bookmarkName">书签名称</label><input id="bookmarkName" maxlength="100" autocomplete="off" /><div class="dialog-actions"><button type="button" id="cancelBookmark">取消</button><button type="submit" class="primary">保存书签</button></div></form></dialog>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="vendor/pdf-worker-source.js"></script>
+  <script src="vendor/pdf-resources.js"></script>
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="legacy-fonts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

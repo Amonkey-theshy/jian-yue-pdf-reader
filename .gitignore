@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.build-cache/
+qa/
+*.pdf
+*.log
+.env
+.env.*
+!.env.example
+*.exe
+*.zip

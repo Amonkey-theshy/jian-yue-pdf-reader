@@ -1,0 +1,49 @@
+{
+  "name": "jian-yue-pdf-reader",
+  "version": "1.0.0",
+  "description": "简阅 PDF 阅读器，支持离线中文阅读、书签和阅读位置恢复",
+  "main": "desktop/main.cjs",
+  "author": "JianYue",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable --x64",
+    "build:dir": "electron-builder --win --dir --x64"
+  },
+  "build": {
+    "appId": "local.jianyue.pdfreader",
+    "productName": "简阅PDF阅读器",
+    "copyright": "简阅 PDF 阅读器",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "desktop/preload.cjs",
+      "desktop/icon.ico",
+      "index.html",
+      "app.js",
+      "legacy-fonts.js",
+      "styles.css",
+      "vendor/**/*",
+      "README.md"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "desktop/icon.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "简阅PDF阅读器-${version}.exe"
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0"
+  }
+}
